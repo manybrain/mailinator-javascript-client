@@ -8,12 +8,14 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ### Changed
 
-- Requires Node.js 20 or later, following the minimum supported by `typed-rest-client` 3.1.3.
+- **Breaking:** Requires Node.js 20 or later, following the minimum supported by `typed-rest-client` 3.1.3.
 - Updated `typed-rest-client` to 3.1.3 and Node.js type definitions to 26.6.11.
+- Updated Jest to 30.5.2, `ts-jest` to 29.4.15, and dotenv to 18.0.10. TypeScript remains on 6.0.3 for compatibility with `ts-jest`.
 
 ### Security
 
 - Removed the `qs` 6.15.3 override so the HTTP client can use its patched dependency range.
+- Refreshed transitive dependencies, including security fixes for `cross-spawn`, Handlebars, `brace-expansion`, and `js-yaml`.
 
 ## [1.1.2] - 2026-08-15
 
