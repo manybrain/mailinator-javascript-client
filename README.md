@@ -4,6 +4,8 @@ The official Mailinator JavaScript SDK. This REST API client is implemented as a
 
 Uses [Microsoft's typed-rest-client](https://github.com/microsoft/typed-rest-client). All requests are async functions.
 
+Requires Node.js 20 or later.
+
 ## API Reference
 
 See [Mailinator's API Reference](https://www.mailinator.com/documentation/docs/api/index.html) for all of the currently available API endpoints.

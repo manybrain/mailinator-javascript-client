@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 
 The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.
 
+## [Unreleased]
+
+### Changed
+
+- Requires Node.js 20 or later, following the minimum supported by `typed-rest-client` 3.1.3.
+- Updated `typed-rest-client` to 3.1.3 and Node.js type definitions to 26.6.11.
+
+### Security
+
+- Removed the `qs` 6.15.3 override so the HTTP client can use its patched dependency range.
+
 ## [1.1.2] - 2026-08-15
 
 ### Fixed
