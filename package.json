@@ -14,7 +14,7 @@
     "test": "jest",
     "coverage": "jest --coverage",
     "build": "npm run generate:index && tsc && node scripts/sync-lib-layout.js",
-    "deps:update": "npx npm-check-updates -u && npm install",
+    "deps:update": "npm update --ignore-scripts",
     "prepare": "npm run build",
     "version": "git add -A .",
     "postversion": "git push && git push --tags"
@@ -37,7 +37,7 @@
   },
   "homepage": "https://github.com/manybrain/mailinator-javascript-client",
   "dependencies": {
-    "@types/node": "^26.6.11",
+    "@types/node": "^20.19.43",
     "typed-rest-client": "^3.1.3"
   },
   "devDependencies": {
