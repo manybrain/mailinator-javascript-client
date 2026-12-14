@@ -54,11 +54,28 @@ This command is also run automatically by `npm run build`.
 
 #### Update dependencies
 
-Run a manual dependency refresh:
+Update dependencies within the ranges declared in `package.json`, then build and
+verify the result:
 
 ```bash
 npm run deps:update
+npm run build
+npx tsc --noEmit
+npm test
+npm audit --package-lock-only --audit-level=high
 ```
+
+The update command skips install scripts. Review changed dependencies before
+running any additional scripts they require. Major upgrades need a separate
+compatibility review; TypeScript stays below 7 until `ts-jest` supports it, and
+Node typings stay on 20 to match the SDK's minimum runtime.
+
+The dependency checks workflow runs clean installs, builds, type checks, tests,
+and audits on Node 20 and Node 26 using npm 11.20.0. Node 20 is the SDK's minimum
+compatibility target; Node 26 is the current LTS target. CI supplies no Mailinator
+credentials, so environment-gated integration tests remain skipped. High and
+critical audit findings fail CI; deferred moderate findings are tracked in
+[the dependency audit](docs/dependency-audit.md).
 
 ## Publishing Changes
 

@@ -36,3 +36,16 @@ whichever comes first.
 TypeScript remains on 6.0.3 because `ts-jest` 29.4.15 declares TypeScript
 `>=4.3 <7`. A TypeScript 7 upgrade requires a separate compiler compatibility
 migration.
+
+## Maintenance checks
+
+`npm run deps:update` uses `npm update --ignore-scripts` to preserve declared
+dependency ranges. TypeScript remains on 6.x and `@types/node` on 20.x unless a
+maintainer explicitly changes those ranges. Node typings remain a production
+dependency because public attachment response types expose Node's `IncomingMessage`.
+
+The dependency checks workflow uses npm 11.20.0 with Node 20 and Node 26. It
+installs the lockfile with dependency scripts disabled, builds the SDK, checks
+types, runs the existing tests, and fails on high or critical audit findings.
+Integration tests still require local Mailinator environment configuration; the
+workflow supplies no credentials.
