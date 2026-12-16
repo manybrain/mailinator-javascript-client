@@ -89,7 +89,7 @@ Use the closest current request class as the template. In particular:
 - add `/** @deprecated ... */` above deprecated class declarations; and
 - update the module index and `src/index.ts` for every public addition.
 
-Follow the `tdd-flow` skill and the testing requirements in `AGENTS.md` for feature implementation and bug fixes.
+Follow the testing requirements in `AGENTS.md` for feature implementation and bug fixes.
 
 ### 6. Verify
 
