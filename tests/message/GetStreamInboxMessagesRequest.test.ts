@@ -1,3 +1,4 @@
+import { randomUUID } from 'crypto';
 import {GetStreamInboxMessagesRequest, Inbox} from '../../src/message';
 import {IRestResponse} from 'typed-rest-client/RestClient';
 import {
@@ -39,4 +40,30 @@ describe('GetStreamInboxMessagesRequest Tests', function () {
         }
     }, 60000);
 
+});
+
+describe('Continuous inbox stream integration', () => {
+    itIf(
+        new EnabledIfEnvironmentVariables(
+            new EnabledIfEnvironmentVariable(ENV_API_TOKEN, "[^\\s]+"),
+            new EnabledIfEnvironmentVariable(ENV_DOMAIN_PRIVATE, "[^\\s]+")
+        )
+    )('opens with stream options and aborts an idle reader', async () => {
+        // A unique inbox avoids competing streams and needs no message injection.
+        const request = new GetStreamInboxMessagesRequest(getPrivateDomain(), `sdk-stream-${randomUUID()}`, {
+            full: true, limit: 2, throttleInterval: 2000
+        });
+        const controller = new AbortController();
+        const response = await request.stream(getApiToken(), { signal: controller.signal });
+        try {
+            expect(response.statusCode).toBe(200);
+            expect(response.headers['content-type']).toContain('text/event-stream');
+            const pending = response.result!.next();
+            controller.abort();
+            await expect(pending).rejects.toThrow();
+        } finally {
+            controller.abort();
+            await response.result!.return();
+        }
+    }, 60000);
 });

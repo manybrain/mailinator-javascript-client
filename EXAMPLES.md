@@ -152,6 +152,49 @@ const clientNoToken = new MailinatorClient();
 })();
 ```
 
+## Continuous message streams
+
+Both stream request classes provide `stream()` for consuming messages as they arrive.
+The response resolves when the connection opens. Its `result` is a single-consumer
+async iterator that skips keepalives and yields message summaries or full messages.
+
+```javascript
+const { GetStreamInboxMessagesRequest } = require('mailinator-client');
+
+(async () => {
+    const request = new GetStreamInboxMessagesRequest('private', 'signup', {
+        full: true,
+        limit: 10,
+        throttleInterval: 2000
+    });
+    const controller = new AbortController();
+    const response = await request.stream('YOUR_API_TOKEN', { signal: controller.signal });
+    const messages = response.result;
+
+    try {
+        for await (const message of messages) {
+            console.log(message.id, message.subject);
+            // Use break to stop after a message, or controller.abort() to cancel an idle read.
+        }
+    } finally {
+        messages.close();
+    }
+})();
+```
+
+Use `new GetStreamDomainMessagesRequest('private', options)` to stream all private
+domains, or pass a specific private domain. Both constructors accept `full`, `limit`,
+`throttleInterval` (milliseconds), and `delete` (a delay such as `'5m'`). `limit` counts
+message events; keepalives are excluded. The server closes the stream after that limit.
+
+Breaking iteration closes the connection. Use `messages.close()` when abandoning a
+response, including before reading it. An `AbortSignal` cancels connection establishment
+or an active read; cancellation and transport errors reject the pending operation.
+Always handle errors from both opening and consuming the stream.
+
+The existing `execute()` method, including calls through `MailinatorClient.request()`,
+continues to return just the first message in an `Inbox` wrapper and closes the connection.
+
 ## Response handling
 
 All SDK methods return an IRestResponse. Typical usage:
