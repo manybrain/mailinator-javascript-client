@@ -5,7 +5,6 @@ All AI agents (Codex, Copilot, Antigravity) must follow this file and the rules 
 ## Project standards
 
 - The project uses JavaScript/TypeScript and Jest.
-- Use the `tdd-flow` skill for feature implementation and bug fixes.
 - Preserve existing implementation when a test is skipped. Do not implement behavior inferred from ignored tests.
 - Focus tests on observable behavior. Do not use mocks.
 
